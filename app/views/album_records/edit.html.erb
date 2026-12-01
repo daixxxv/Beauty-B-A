@@ -5,6 +5,97 @@
       B/A の編集
     </h2>
 
+    <%# Before / After 比較エリア（画像が登録されている場合に表示） %>
+    <% if @album_record.before_image.attached? || @album_record.after_image.attached? %>
+      <div id="ba-comparator" class="mb-8 p-4 border border-gray-100 rounded-2xl bg-gray-50/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-sm font-medium text-gray-600">比較プレビュー</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="toggle-grid-btn" class="px-3 py-1 text-xs font-medium rounded-full bg-blue-500 text-white hover:bg-blue-600 transition cursor-pointer">
+              グリッド線 ON/OFF
+            </button>
+            <button type="button" id="download-ba-btn" class="px-3 py-1 text-xs font-medium rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-100 transition cursor-pointer">
+              写真を保存
+            </button>
+          </div>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden border border-gray-200 bg-white select-none">
+          <div class="grid grid-cols-2 h-72">
+            <%# Before側 %>
+            <div class="flex flex-col h-full border-r border-gray-200 bg-gray-50">
+              <div class="flex items-center justify-between px-2 py-1.5 border-b border-gray-200 bg-white/90 z-10">
+                <span class="px-2 py-0.5 text-[11px] font-medium rounded bg-red-500/85 text-white">
+                  Before
+                </span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="zoom-in" data-target="before" class="px-1.5 py-0.5 text-[11px] rounded border border-gray-200 bg-white hover:bg-gray-100 cursor-pointer">+</button>
+                  <button type="button" data-action="zoom-out" data-target="before" class="px-1.5 py-0.5 text-[11px] rounded border border-gray-200 bg-white hover:bg-gray-100 cursor-pointer">-</button>
+                  <button type="button" data-action="reset" data-target="before" class="px-1.5 py-0.5 text-[11px] rounded border border-gray-200 bg-white hover:bg-gray-100 cursor-pointer">戻す</button>
+                </div>
+              </div>
+
+              <div data-pane="before" class="relative flex-1 overflow-hidden flex items-center justify-center">
+                <% if @album_record.before_image.attached? %>
+                  <%= image_tag @album_record.before_image, alt: "Before", class: "ba-image-before max-h-full max-w-full object-contain transition-transform duration-75 cursor-grab active:cursor-grabbing", draggable: false %>
+                <% else %>
+                  <span class="text-xs text-gray-400">Before画像なし</span>
+                <% end %>
+
+                <%# Before側グリッド線 %>
+                <div class="ba-grid-overlay pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-b border-sky-400/60"></div>
+                </div>
+              </div>
+            </div>
+
+            <%# After側 %>
+            <div class="flex flex-col h-full bg-gray-50">
+              <div class="flex items-center justify-between px-2 py-1.5 border-b border-gray-200 bg-white/90 z-10">
+                <span class="px-2 py-0.5 text-[11px] font-medium rounded bg-blue-500/85 text-white">
+                  After
+                </span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="zoom-in" data-target="after" class="px-1.5 py-0.5 text-[11px] rounded border border-gray-200 bg-white hover:bg-gray-100 cursor-pointer">+</button>
+                  <button type="button" data-action="zoom-out" data-target="after" class="px-1.5 py-0.5 text-[11px] rounded border border-gray-200 bg-white hover:bg-gray-100 cursor-pointer">-</button>
+                  <button type="button" data-action="reset" data-target="after" class="px-1.5 py-0.5 text-[11px] rounded border border-gray-200 bg-white hover:bg-gray-100 cursor-pointer">戻す</button>
+                </div>
+              </div>
+
+              <div data-pane="after" class="relative flex-1 overflow-hidden flex items-center justify-center">
+                <% if @album_record.after_image.attached? %>
+                  <%= image_tag @album_record.after_image, alt: "After", class: "ba-image-after max-h-full max-w-full object-contain transition-transform duration-75 cursor-grab active:cursor-grabbing", draggable: false %>
+                <% else %>
+                  <span class="text-xs text-gray-400">After画像なし</span>
+                <% end %>
+
+                <%# After側グリッド線 %>
+                <div class="ba-grid-overlay pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-r border-b border-sky-400/60"></div>
+                  <div class="border-b border-sky-400/60"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
     <%= form_with(model: [@album, @album_record], local: true, multipart: true) do |f| %>
 
       <div class="mt-6">
@@ -21,7 +112,7 @@
           </div>
         <% end %>
         <%= f.file_field :before_image, accept: "image/*", class: "w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-500 hover:file:bg-blue-100 cursor-pointer mb-3" %>
-        
+
         <%= f.label :before_date, "Before 撮影日", class: "block text-xs text-gray-500 mb-1" %>
         <%= f.date_field :before_date, class: "w-full border border-gray-200 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-200" %>
       </div>
@@ -35,7 +126,7 @@
           </div>
         <% end %>
         <%= f.file_field :after_image, accept: "image/*", class: "w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-500 hover:file:bg-blue-100 cursor-pointer mb-3" %>
-        
+
         <%= f.label :after_date, "After 撮影日", class: "block text-xs text-gray-500 mb-1" %>
         <%= f.date_field :after_date, class: "w-full border border-gray-200 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-200" %>
       </div>
@@ -58,3 +149,256 @@
 
   </div>
 </div>
+
+<script>
+  (() => {
+    function initBaComparator() {
+      const comparator = document.getElementById("ba-comparator");
+      if (!comparator || comparator.dataset.initialized === "true") return;
+      comparator.dataset.initialized = "true";
+
+      const state = {
+        before: { scale: 1, posX: 0, posY: 0 },
+        after:  { scale: 1, posX: 0, posY: 0 }
+      };
+
+      const images = {
+        before: comparator.querySelector(".ba-image-before"),
+        after:  comparator.querySelector(".ba-image-after")
+      };
+
+      const panes = {
+        before: comparator.querySelector('[data-pane="before"]'),
+        after:  comparator.querySelector('[data-pane="after"]')
+      };
+
+      const gridOverlays = comparator.querySelectorAll(".ba-grid-overlay");
+      const toggleGridBtn = document.getElementById("toggle-grid-btn");
+      const downloadBtn = document.getElementById("download-ba-btn");
+
+      const ACTIVE_CLASSES = ["bg-blue-500", "text-white", "hover:bg-blue-600"];
+      const INACTIVE_CLASSES = ["bg-white", "text-gray-600", "border", "border-gray-200", "hover:bg-gray-100"];
+
+      function syncGridButton() {
+        if (!toggleGridBtn || gridOverlays.length === 0) return;
+        const isHidden = gridOverlays[0].classList.contains("hidden");
+
+        if (isHidden) {
+          toggleGridBtn.classList.remove(...ACTIVE_CLASSES);
+          toggleGridBtn.classList.add(...INACTIVE_CLASSES);
+        } else {
+          toggleGridBtn.classList.remove(...INACTIVE_CLASSES);
+          toggleGridBtn.classList.add(...ACTIVE_CLASSES);
+        }
+      }
+
+      function renderImage(target) {
+        const s = state[target];
+        const img = images[target];
+        if (!s || !img) return;
+        img.style.transform = `translate(${s.posX}px, ${s.posY}px) scale(${s.scale})`;
+      }
+
+      function zoomIn(target) {
+        const s = state[target];
+        if (!s) return;
+        s.scale = Math.min(4, Number((s.scale + 0.25).toFixed(2)));
+        renderImage(target);
+      }
+
+      function zoomOut(target) {
+        const s = state[target];
+        if (!s) return;
+        s.scale = Math.max(1, Number((s.scale - 0.25).toFixed(2)));
+        if (s.scale === 1) {
+          s.posX = 0;
+          s.posY = 0;
+        }
+        renderImage(target);
+      }
+
+      function resetImage(target) {
+        const s = state[target];
+        if (!s) return;
+        s.scale = 1;
+        s.posX = 0;
+        s.posY = 0;
+        renderImage(target);
+      }
+
+      function drawPaneToCanvas(ctx, pane, img, s, offsetX, canvasW, canvasH) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(offsetX, 0, canvasW, canvasH);
+        ctx.clip();
+
+        ctx.fillStyle = "#f9fafb";
+        ctx.fillRect(offsetX, 0, canvasW, canvasH);
+
+        if (img && img.complete && img.naturalWidth > 0 && pane) {
+          const paneW = pane.clientWidth || canvasW;
+          const paneH = pane.clientHeight || canvasH;
+          const ratioX = canvasW / paneW;
+          const ratioY = canvasH / paneH;
+
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const paneRatio = paneW / paneH;
+
+          let basePaneW = paneW;
+          let basePaneH = paneH;
+          if (imgRatio > paneRatio) {
+            basePaneH = paneW / imgRatio;
+          } else {
+            basePaneW = paneH * imgRatio;
+          }
+
+          const centerPaneX = paneW / 2 + s.posX;
+          const centerPaneY = paneH / 2 + s.posY;
+          const scaledPaneW = basePaneW * s.scale;
+          const scaledPaneH = basePaneH * s.scale;
+
+          const drawX = offsetX + (centerPaneX - scaledPaneW / 2) * ratioX;
+          const drawY = (centerPaneY - scaledPaneH / 2) * ratioY;
+          const drawW = scaledPaneW * ratioX;
+          const drawH = scaledPaneH * ratioY;
+
+          ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        }
+
+        ctx.restore();
+      }
+
+      function drawGridOverlay(ctx, offsetX, canvasW, canvasH) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+        ctx.lineWidth = 2;
+
+        for (let i = 1; i < 3; i++) {
+          const x = offsetX + (canvasW / 3) * i;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvasH);
+          ctx.stroke();
+
+          const y = (canvasH / 3) * i;
+          ctx.beginPath();
+          ctx.moveTo(offsetX, y);
+          ctx.lineTo(offsetX + canvasW, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawLabel(ctx, text, bgColor, offsetX) {
+        ctx.save();
+        ctx.font = "bold 18px sans-serif";
+        const padX = 12;
+        const textW = ctx.measureText(text).width;
+        const boxW = textW + padX * 2;
+        const boxH = 30;
+        const x = offsetX + 14;
+        const y = 14;
+
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(x, y, boxW, boxH);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x + padX, y + boxH / 2 + 1);
+        ctx.restore();
+      }
+
+      function downloadComparisonPng() {
+        const halfW = 600;
+        const height = 520;
+        const canvas = document.createElement("canvas");
+        canvas.width = halfW * 2;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        drawPaneToCanvas(ctx, panes.before, images.before, state.before, 0, halfW, height);
+        drawPaneToCanvas(ctx, panes.after, images.after, state.after, halfW, halfW, height);
+
+        const isGridShown = gridOverlays.length > 0 && !gridOverlays[0].classList.contains("hidden");
+        if (isGridShown) {
+          drawGridOverlay(ctx, 0, halfW, height);
+          drawGridOverlay(ctx, halfW, halfW, height);
+        }
+
+        // 中央の境界線
+        ctx.strokeStyle = "#e5e7eb";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(halfW, 0);
+        ctx.lineTo(halfW, height);
+        ctx.stroke();
+
+        // Before / After ラベル
+        drawLabel(ctx, "Before", "rgba(239, 68, 68, 0.88)", 0);
+        drawLabel(ctx, "After", "rgba(59, 130, 246, 0.88)", halfW);
+
+        try {
+          const dataUrl = canvas.toDataURL("image/png");
+          const link = document.createElement("a");
+          link.download = "ba-comparison.png";
+          link.href = dataUrl;
+          link.click();
+        } catch (err) {
+          console.error("PNG保存に失敗しました:", err);
+          alert("画像の保存に失敗しました。外部ストレージ（S3など）の画像の場合はCORS設定をご確認ください。");
+        }
+      }
+
+      syncGridButton();
+
+      toggleGridBtn?.addEventListener("click", () => {
+        gridOverlays.forEach((overlay) => overlay.classList.toggle("hidden"));
+        syncGridButton();
+      });
+
+      downloadBtn?.addEventListener("click", downloadComparisonPng);
+
+      comparator.querySelectorAll("button[data-action][data-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.action;
+          const target = btn.dataset.target;
+          if (action === "zoom-in") zoomIn(target);
+          if (action === "zoom-out") zoomOut(target);
+          if (action === "reset") resetImage(target);
+        });
+      });
+
+      let activeDrag = null;
+
+      ["before", "after"].forEach((target) => {
+        const pane = panes[target];
+        pane?.addEventListener("mousedown", (e) => {
+          const s = state[target];
+          if (!s || s.scale <= 1) return;
+          activeDrag = {
+            target,
+            startX: e.clientX - s.posX,
+            startY: e.clientY - s.posY
+          };
+        });
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!activeDrag) return;
+        const s = state[activeDrag.target];
+        if (!s) return;
+        s.posX = e.clientX - activeDrag.startX;
+        s.posY = e.clientY - activeDrag.startY;
+        renderImage(activeDrag.target);
+      });
+
+      window.addEventListener("mouseup", () => {
+        activeDrag = null;
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initBaComparator);
+    document.addEventListener("turbo:load", initBaComparator);
+  })();
+</script>

@@ -3,6 +3,8 @@ class Album < ApplicationRecord
 
     belongs_to :user
     has_many :album_records, dependent: :destroy
+    has_many :album_tags, dependent: :destroy
+    has_many :tags, through: :album_tags
 
     accepts_nested_attributes_for :album_records, allow_destroy: true, reject_if: :all_blank
 

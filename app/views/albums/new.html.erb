@@ -59,6 +59,43 @@
 
       </div>
 
+      <div class="mt-6" data-controller="inline-tag">
+        <span class="block text-sm text-gray-500 mb-2">タグ</span>
+
+        <div class="flex flex-wrap gap-2" data-inline-tag-target="list">
+          <% if @tags.present? %>
+            <%= f.collection_check_boxes :tag_ids, @tags, :id, :name do |b| %>
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-sm text-gray-700 hover:border-blue-300 transition duration-200 cursor-pointer">
+                <%= b.check_box class: "rounded border-gray-300 text-blue-500 focus:ring-2 focus:ring-blue-200" %>
+                <span><%= b.text %></span>
+              </label>
+            <% end %>
+          <% end %>
+        </div>
+
+        <div class="mt-4">
+          <%= label_tag "inline_tag_name", "新しいタグを追加", class: "block text-xs text-gray-500 mb-1.5" %>
+          <div class="flex items-center gap-2">
+            <%= text_field_tag "inline_tag_name",
+                                 nil,
+                                 placeholder: "例：毛穴ケア",
+                                 data: {
+                                   inline_tag_target: "input",
+                                   action: "keydown.enter->inline_tag#add:prevent"
+                                 },
+                                 class: "flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+            <button type="button"
+                    data-action="click->inline-tag#add"
+                    class="px-4 py-2.5 rounded-xl bg-blue-400 hover:bg-blue-500 text-white text-sm font-medium transition duration-200 whitespace-nowrap cursor-pointer">
+              ＋ 追加
+            </button>
+          </div>
+          <p class="mt-1 text-[11px] text-gray-400" data-inline-tag-target="hint">
+            入力して「＋ 追加」を押すとタグが作成され、選択状態になります
+          </p>
+        </div>
+      </div>
+
       <div class="mt-10 pt-8 border-t border-gray-200">
         <h3 class="text-lg font-medium text-gray-700 mb-6 text-center">最初の Before / After を登録</h3>
 
