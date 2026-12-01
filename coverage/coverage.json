@@ -5,7 +5,7 @@
     "simplecov_version": "1.1.1",
     "command_name": "RSpec",
     "project_name": "App",
-    "timestamp": "2026-12-01T17:49:18.894+09:00",
+    "timestamp": "2026-12-01T23:07:22.000+09:00",
     "root": "/app",
     "commit": null,
     "primary_coverage": "line",
