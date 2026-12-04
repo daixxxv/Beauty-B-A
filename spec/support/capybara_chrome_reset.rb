@@ -1,7 +1,10 @@
 # frozen_string_literal: true
 
+require "capybara/selenium/driver"
+
 if Gem.loaded_specs.key?("capybara") &&
-   Gem.loaded_specs["capybara"].version == Gem::Version.new("3.40.0")
+   Gem.loaded_specs["capybara"].version == Gem::Version.new("3.40.0") &&
+   defined?(Capybara::Selenium::ChromeDriver)
   module CapybaraChromeResetPatch
     def reset!
       super
