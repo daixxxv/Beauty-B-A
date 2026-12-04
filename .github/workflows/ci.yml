@@ -87,10 +87,8 @@ jobs:
       - name: Install packages
         run: sudo apt-get update && sudo apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3
 
-      - name: Setup Chrome 157
+      - name: Setup Chrome
         uses: browser-actions/setup-chrome@latest
-        with:
-          chrome-version: '157'
 
       - name: Checkout code
         uses: actions/checkout@v4
