@@ -18,13 +18,25 @@ if defined?(Capybara)
       end
     end
 
+    def target_sessions
+      if respond_to?(:session_pool) && session_pool.is_a?(Hash)
+        session_pool.values
+      elsif respond_to?(:current_session)
+        [current_session]
+      else
+        []
+      end
+    end
+
     def clear_sessions_fallback
-      sessions.each_value do |session|
+      target_sessions.each do |session|
         next unless session.respond_to?(:driver)
 
         driver = session.driver
         begin
-          driver.browser.manage.delete_all_cookies if driver.respond_to?(:browser) && driver.browser&.respond_to?(:manage)
+          if driver.respond_to?(:browser) && driver.browser&.respond_to?(:manage)
+            driver.browser.manage.delete_all_cookies
+          end
         rescue StandardError
           # Cookie 削除失敗時は続行
         end
