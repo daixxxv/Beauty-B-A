@@ -112,8 +112,6 @@ Before/Afterを横並びで比較し、自分やお客様の変化を一目で�
 
 ## 7. このアプリで実現すること
 
-### MVPで作る機能
-
 #### ユーザー認証系機能
 
 - ユーザー登録
@@ -130,10 +128,8 @@ Before/Afterを横並びで比較し、自分やお客様の変化を一目で�
 - 写真の日付
 - Before/After比較
 - Before/After比較の追加、削除
-
-### 本リリースで作る機能
-
-- 通知
+- Before/After比較時にグリッド線のON・OFF
+- Before/After比較時に各写真の拡大・縮小
 - 検索、タグ付け
 
 ## 8. このアプリの懸念点とその対策
@@ -152,17 +148,19 @@ Before/Afterを横並びで比較し、自分やお客様の変化を一目で�
 
 ### 今考えている発展案
 
-- 機能追加の方向性：アルバム作成
 - UI、体験の改善：過去や年間単位での振り返りページ
-- 機能以外の工夫：実際に施術者や会社との連携
+- 機能以外の工夫：実際に、施術者や会社との連携
 
 ## 10. 技術スタック
 
-### 10-1. 使用予定の技術
+### 10-1. 使用した技術
 
-- フレームワーク：Ruby on Rails、Tailwind CSS
+- フレームワーク：Ruby on Rails
 - DB：PostgreSQL
 - デプロイ先：Render
+- 認証：Devise
+- 画像管理：ActiveStorage
+- CSS：Tailwind CSS
 - 開発環境：Docker
 
 ### 10-2. 技術選定の比較検討
@@ -175,6 +173,14 @@ Before/Afterを横並びで比較し、自分やお客様の変化を一目で�
 
 - PostgreSQL：採用
 Railsとの相性が良いため。
+
+## 実装時に工夫した点
+
+- ActiveStorageを利用した画像アップロード機能の実装
+- Before / After比較が直感的に分かるUI設計
+- Before / After比較時にわかりやすくするためグリッド線の表示、写真拡大・縮小機能の実装
+- Docker環境での開発
+- Renderへのデプロイ
 
 ### 10-3. キャッチアップ不足の懸念
 
@@ -190,4 +196,27 @@ https://www.figma.com/design/SzEPPmRup5PMZRT3wYE1Ec/Beauty-B-A%E3%80%80%E7%94%BB
 
 ### ER図
 
-![ER図](docs/images/er-diagram.png)
+![ER図](docs/er.png)
+
+### CI
+
+GitHub Actions を利用して以下のチェックを自動実行しています。
+
+- RuboCop
+- Brakeman
+- rspec-rails
+- bullet
+
+main ブランチへの Push および Pull Request 作成時に実行されます。
+
+### アプリURL
+
+https://beauty-b-a.onrender.com
+
+### デモアカウント
+
+メールアドレス：test_user_2026@beautyba.example
+
+パスワード：BeautyBA.2026
+
+※現在はResend無料プランを利用しているため、パスワード再設定メールは検証用メールアドレス宛のみ送信可能です。

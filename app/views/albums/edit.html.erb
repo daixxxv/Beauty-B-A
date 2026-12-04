@@ -14,7 +14,7 @@
     <%= form_with(model: @album, local: true) do |f| %>
       <% if @album.errors.any? %>
         <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-xs text-red-600">
-          <p class="font-bold mb-1"><%= @album.errors.count %>件のエラーが発生しました：</p
+          <p class="font-bold mb-1"><%= @album.errors.count %>件のエラーが発生しました：</p>
           <ul class="list-disc list-inside">
             <% @album.errors.full_messages.each do |message| %>
               <li><%= message %></li>
@@ -48,13 +48,50 @@
             class: "w-full rounded-xl border border-gray-200 px-4 py-3 transition duration-200 hover:border-blue-300 focus:border-blue-400 focus:ring-1 focus:ring-blue-400/30 focus:outline-none text-gray-600" %>
       </div>
 
+      <div class="mb-8" data-controller="inline-tag">
+        <span class="block text-sm text-gray-600 mb-2">タグ</span>
+
+        <div class="flex flex-wrap gap-2" data-inline-tag-target="list">
+          <% if @tags.present? %>
+            <%= f.collection_check_boxes :tag_ids, @tags, :id, :name do |b| %>
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-sm text-gray-700 hover:border-blue-300 transition duration-200 cursor-pointer">
+                <%= b.check_box class: "rounded border-gray-300 text-blue-500 focus:ring-blue-400/30" %>
+                <span><%= b.text %></span>
+              </label>
+            <% end %>
+          <% end %>
+        </div>
+
+        <div class="mt-4">
+          <%= label_tag "inline_tag_name", "新しいタグを追加", class: "block text-xs text-gray-500 mb-1.5" %>
+          <div class="flex items-center gap-2">
+            <%= text_field_tag "inline_tag_name",
+                                 nil,
+                                 placeholder: "例：毛穴ケア",
+                                 data: {
+                                   inline_tag_target: "input",
+                                   action: "keydown.enter->inline_tag#add:prevent"
+                                 },
+                                 class: "flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-700 bg-white transition duration-200 hover:border-blue-300 focus:border-blue-400 focus:ring-1 focus:ring-blue-400/30 focus:outline-none" %>
+            <button type="button"
+                    data-action="click->inline-tag#add"
+                    class="px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium transition duration-200 whitespace-nowrap cursor-pointer">
+              ＋ 追加
+            </button>
+          </div>
+          <p class="mt-1 text-[11px] text-gray-400" data-inline-tag-target="hint">
+            入力して「＋ 追加」を押すとタグが作成され、選択状態になります
+          </p>
+        </div>
+      </div>
+
       <div class="mt-8 pt-8 border-t border-gray-200 mb-8">
 
         <% if @album.album_records.any? %>
           <div class="space-y-4">
             <% @album.album_records.each_with_index do |record, index| %>
               <div class="p-4 border border-gray-200 rounded-2xl bg-gray-50/50 hover:bg-gray-50 transition duration-200">
-                
+
                 <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                   <span class="font-medium text-gray-700 text-sm">
                     <%= record.title.presence || "B/A Pair ##{index + 1}" %>
@@ -69,7 +106,7 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 mt-3">
-                  
+
                   <div class="flex items-center space-x-2 bg-white p-2 rounded-xl border border-gray-100">
                     <% if record.before_image.attached? %>
                       <%= image_tag record.before_image, class: "w-10 h-10 object-cover rounded-lg flex-shrink-0" %>
@@ -104,8 +141,8 @@
         <% end %>
 
         <div class="flex justify-center mt-8 mb-6">
-          <%= link_to "＋ 新しい B/A を追加", 
-              new_album_album_record_path(@album), 
+          <%= link_to "＋ 新しい B/A を追加",
+              new_album_album_record_path(@album),
               class: "bg-blue-500 hover:bg-blue-600 text-white text-sm px-5 py-2.5 rounded-full transition duration-300 shadow-sm hover:shadow" %>
         </div>
 

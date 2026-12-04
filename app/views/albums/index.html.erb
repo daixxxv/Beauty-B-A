@@ -1,6 +1,6 @@
 <div class="max-w-6xl mx-auto px-6 py-12">
 
-  <div class="relative flex items-center justify-center mb-10">
+  <div class="relative flex items-center justify-center mb-8">
     <h1 class="text-3xl font-serif text-gray-500 text-center">
       My Albums
     </h1>
@@ -12,67 +12,119 @@
     </div>
   </div>
 
+  <%# 検索フォーム %>
+  <%= form_with url: albums_path, method: :get, local: true, class: "mb-8 p-4 border border-gray-200 rounded-2xl bg-white shadow-sm flex flex-col sm:flex-row sm:items-center gap-3" do |f| %>
+    <div class="flex-1 min-w-[200px]">
+      <%= f.label :q, "キーワード・タグ検索", class: "sr-only" %>
+      <%= f.text_field :q,
+                       value: params[:q],
+                       placeholder: "タイトル・説明・タグで検索",
+                       class: "w-full border border-gray-200 rounded-xl px-4 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+    </div>
+
+    <% if @tags.present? %>
+      <div>
+        <%= f.label :tag_id, "タグで絞り込み", class: "sr-only" %>
+        <%= f.select :tag_id,
+                     options_from_collection_for_select(@tags, :id, :name, params[:tag_id]),
+                     { include_blank: "すべてのタグ" },
+                     class: "w-full sm:w-auto border border-gray-200 rounded-xl px-4 py-2 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+      </div>
+    <% end %>
+
+    <div class="flex items-center justify-end gap-2">
+      <%= f.submit "検索",
+                   class: "px-5 py-2 text-sm font-medium rounded-full bg-blue-400 hover:bg-blue-500 text-white transition duration-300 cursor-pointer" %>
+
+      <% if params[:q].present? || params[:tag_id].present? %>
+        <%= link_to "クリア",
+                    albums_path,
+                    class: "px-4 py-2 text-sm rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-100 transition duration-200" %>
+      <% end %>
+    </div>
+  <% end %>
+
   <% if @albums.any? %>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-    <% @albums.each do |album| %>
-      <% first_record = album.album_records.first %>
+      <% @albums.each do |album| %>
+        <% first_record = album.album_records.first %>
 
-      <%= link_to album_path(album), class: "border border-gray-200 rounded-2xl p-6 bg-white shadow-md transition duration-300 flex flex-col justify-between group hover:shadow-lg hover:-translate-y-1 transform" do %>
+        <%= link_to album_path(album), class: "border border-gray-200 rounded-2xl p-6 bg-white shadow-md transition duration-300 flex flex-col justify-between group hover:shadow-lg hover:-translate-y-1 transform" do %>
 
-        <div class="mb-4">
+          <div class="mb-4">
 
-          <h2 class="text-xl mb-4 text-gray-700 transition duration-300 group-hover:text-blue-400" %>
-            <%= album.title %>
-          </h2>
+            <h2 class="text-xl mb-4 text-gray-700 transition duration-300 group-hover:text-blue-400">
+              <%= album.title %>
+            </h2>
 
-          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="grid grid-cols-2 gap-3 mb-4">
 
-            <div>
-              <p class="text-[10px] tracking-widest uppercase text-red-500 font-bold mb-1">Before</p>
+              <div>
+                <p class="text-[10px] tracking-widest uppercase text-red-500 font-bold mb-1">Before</p>
 
-              <% if first_record&.before_image&.attached? %>
-                <%= image_tag first_record.before_image, class: "w-full aspect-square object-cover rounded-xl" %>
-              <% else %>
-                <div class="w-full aspect-square bg-gray-100 rounded-xl flex items-center justify-center">
-                  <span class="text-gray-400">No Image</span>
-                </div>
-              <% end %>
-            </div>
+                <% if first_record&.before_image&.attached? %>
+                  <%= image_tag first_record.before_image, class: "w-full aspect-square object-cover rounded-xl" %>
+                <% else %>
+                  <div class="w-full aspect-square bg-gray-100 rounded-xl flex items-center justify-center">
+                    <span class="text-gray-400">No Image</span>
+                  </div>
+                <% end %>
+              </div>
 
-            <div>
-              <p class="text-[10px] tracking-widest uppercase text-blue-500 font-bold mb-1">After</p>
-              <% if first_record&.after_image&.attached? %>
-                <%= image_tag first_record.after_image, class: "w-full aspect-square object-cover rounded-xl" %>
-              <% else %>
-                <div class="w-full aspect-square bg-gray-100 rounded-xl flex items-center justify-center">
-                  <span class="text-gray-400 text-xs">No Image</span>
-                </div>
-              <% end %>
+              <div>
+                <p class="text-[10px] tracking-widest uppercase text-blue-500 font-bold mb-1">After</p>
+                <% if first_record&.after_image&.attached? %>
+                  <%= image_tag first_record.after_image, class: "w-full aspect-square object-cover rounded-xl" %>
+                <% else %>
+                  <div class="w-full aspect-square bg-gray-100 rounded-xl flex items-center justify-center">
+                    <span class="text-gray-400 text-xs">No Image</span>
+                  </div>
+                <% end %>
+              </div>
+
             </div>
 
           </div>
 
-        </div>
+          <p class="mt-2 text-gray-500 text-sm line-clamp-2">
+            <%= album.description %>
+          </p>
 
-        <p class="mt-2 text-gray-500 text-sm line-clamp-2">
-          <%= album.description %>
-        </p>
+          <% if album.respond_to?(:tags) && album.tags.any? %>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <% album.tags.each do |tag| %>
+                <span class="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-blue-50 text-blue-500">
+                  <%= tag.name %>
+                </span>
+              <% end %>
+            </div>
+          <% end %>
 
-        <p class="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between text-xs text-gray-600">
-          開始日：<%= album.started_on&.strftime('%Y/%m/%d') %>
-        </p>
+          <p class="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between text-xs text-gray-600">
+            開始日：<%= album.started_on&.strftime('%Y/%m/%d') %>
+          </p>
+
+        <% end %>
 
       <% end %>
-
-    <% end %>
+    </div>
 
   <% else %>
 
     <div class="text-center py-20">
-      <p class="text-gray-400">
-        まだアルバムがありません
-      </p>
+      <% if params[:q].present? || params[:tag_id].present? %>
+        <p class="text-gray-400 mb-4">
+          条件に一致するアルバムが見つかりませんでした
+        </p>
+        <%= link_to "検索条件をリセット",
+                    albums_path,
+                    class: "inline-block px-4 py-2 text-sm rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-100 transition duration-200" %>
+      <% else %>
+        <p class="text-gray-400">
+          まだアルバムがありません
+        </p>
+      <% end %>
     </div>
 
   <% end %>

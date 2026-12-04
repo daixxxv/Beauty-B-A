@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_08_30_155249) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_01_055600) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -53,6 +53,16 @@ ActiveRecord::Schema[7.2].define(version: 2026_08_30_155249) do
     t.index ["album_id"], name: "index_album_records_on_album_id"
   end
 
+  create_table "album_tags", force: :cascade do |t|
+    t.bigint "album_id", null: false
+    t.bigint "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["album_id", "tag_id"], name: "index_album_tags_on_album_id_and_tag_id", unique: true
+    t.index ["album_id"], name: "index_album_tags_on_album_id"
+    t.index ["tag_id"], name: "index_album_tags_on_tag_id"
+  end
+
   create_table "albums", force: :cascade do |t|
     t.string "title"
     t.datetime "created_at", null: false
@@ -74,6 +84,13 @@ ActiveRecord::Schema[7.2].define(version: 2026_08_30_155249) do
     t.index ["album_id"], name: "index_records_on_album_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_tags_on_name", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -90,6 +107,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_08_30_155249) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "album_records", "albums"
+  add_foreign_key "album_tags", "albums"
+  add_foreign_key "album_tags", "tags"
   add_foreign_key "albums", "users"
   add_foreign_key "records", "albums"
 end
