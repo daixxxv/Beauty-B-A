@@ -29,27 +29,27 @@ module CapybaraChromeResetPatch
   end
 end
 
-if Gem.loaded_specs.key?("capybara") &&
-   Gem.loaded_specs["capybara"].version >= Gem::Version.new("3.40.0") &&
-   Gem.loaded_specs["capybara"].version < Gem::Version.new("3.41.0")
-  patch_chrome_driver = lambda do
+if defined?(Capybara::VERSION) && Gem::Version.new(Capybara::VERSION) == Gem::Version.new("3.40.0")
+  apply_capybara_reset_patch = lambda do
     begin
       require "capybara/selenium/driver"
       require "capybara/selenium/driver_specializations/chrome_driver"
     rescue LoadError
-      # Capybara 内部パスの差異を許容する
+      # 内部ファイル構成の差異を許容する
     end
 
-    if defined?(Capybara::Selenium::ChromeDriver) &&
-       !Capybara::Selenium::ChromeDriver.ancestors.include?(CapybaraChromeResetPatch)
-      Capybara::Selenium::ChromeDriver.prepend(CapybaraChromeResetPatch)
+    [
+      (Capybara::Selenium::ChromeDriver if defined?(Capybara::Selenium::ChromeDriver)),
+      (Capybara::Selenium::Driver if defined?(Capybara::Selenium::Driver))
+    ].compact.uniq.each do |klass|
+      klass.prepend(CapybaraChromeResetPatch) unless klass.ancestors.include?(CapybaraChromeResetPatch)
     end
   end
 
-  patch_chrome_driver.call
+  apply_capybara_reset_patch.call
 
   RSpec.configure do |config|
-    config.before(:suite) { patch_chrome_driver.call }
-    config.before(:each, type: :system) { patch_chrome_driver.call }
+    config.before(:suite) { apply_capybara_reset_patch.call }
+    config.before(:each, type: :system) { apply_capybara_reset_patch.call }
   end
 end
