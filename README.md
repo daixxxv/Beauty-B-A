@@ -1,3 +1,15 @@
+### アプリURL
+
+https://beauty-b-a.onrender.com
+
+### デモアカウント
+
+メールアドレス：test_user_2026@beautyba.example
+
+パスワード：BeautyBA.2026
+
+※現在はResend無料プランを利用しているため、パスワード再設定メールは検証用メールアドレス宛のみ送信可能です。
+
 
 ## 1. サービス概要
 
@@ -208,15 +220,3 @@ GitHub Actions を利用して以下のチェックを自動実行していま�
 - bullet
 
 main ブランチへの Push および Pull Request 作成時に実行されます。
-
-### アプリURL
-
-https://beauty-b-a.onrender.com
-
-### デモアカウント
-
-メールアドレス：test_user_2026@beautyba.example
-
-パスワード：BeautyBA.2026
-
-※現在はResend無料プランを利用しているため、パスワード再設定メールは検証用メールアドレス宛のみ送信可能です。
