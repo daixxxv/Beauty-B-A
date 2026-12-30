@@ -194,14 +194,6 @@ Railsとの相性が良いため。
 - Docker環境での開発
 - Renderへのデプロイ
 
-### 10-3. キャッチアップ不足の懸念
-
-現時点では、キャッチアップ不足により実装難易度が高い。
-
-そのため、MVPではコア機能の実装を行い、Before/After比較と記録に必要な最小限の機能を実装する。
-
-将来的には、タグ付け機能,検索機能,Before/After比較時にグリッド線機能の導入を検討している。
-
 ###　画面遷移図
 
 https://www.figma.com/design/SzEPPmRup5PMZRT3wYE1Ec/Beauty-B-A%E3%80%80%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E5%9B%B3?node-id=0-1&p=f&t=6WHYo4JeMDNX308H-0
